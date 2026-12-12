@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CAD PDF OCR</title>
+    <style>
+        :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1a292e; background: #eef2f1; }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header { background: #103739; color: #fff; padding: 2.3rem max(1.25rem, calc((100% - 68rem) / 2)); }
+        h1, h2, h3, p { margin: 0; }
+        h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -.045em; }
+        header p { margin-top: .7rem; color: #d5e7e5; }
+        main { margin: 1.5rem auto; padding: 0 1.25rem 2rem; max-width: 70.5rem; display: grid; gap: 1rem; }
+        section { background: white; padding: 1.25rem; border: 1px solid #d2dfdd; border-radius: .65rem; }
+        h2 { font-size: 1.25rem; margin-bottom: .75rem; }
+        h3 { font-size: 1rem; margin-bottom: .5rem; }
+        form, .examples { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+        input[type=file] { max-width: 100%; padding: .5rem; border: 1px dashed #a6b9b6; border-radius: .4rem; }
+        input[type=checkbox] { accent-color: #125e56; width: 1.05rem; height: 1.05rem; vertical-align: middle; }
+        button { font: inherit; cursor: pointer; padding: .44rem .75rem; color: #104e49; background: white; border: 1px solid #8aaca8; border-radius: .4rem; }
+        button:hover { background: #e8f5f2; }
+        button:disabled { cursor: wait; opacity: .65; }
+        button.primary { background: #125e56; color: white; border-color: #125e56; }
+        button.primary:hover { background: #104e49; }
+        a { color: #125e56; }
+        .examples { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #dbe5e3; }
+        .example { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-right: .5rem; }
+        .example a { font-size: .875rem; }
+        #status { color: #3b5558; margin-top: .8rem; overflow-wrap: anywhere; }
+        #status.error { color: #9f241c; }
+        .results-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+        article { margin-top: 1rem; border-top: 1px solid #dbe5e3; padding-top: 1rem; }
+        .table-wrap { overflow-x: auto; margin-bottom: .75rem; }
+        table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+        th, td { padding: .5rem .65rem; text-align: left; border-bottom: 1px solid #dbe5e3; vertical-align: top; }
+        th { background: #e8f2f0; white-space: nowrap; }
+        details { margin: .6rem 0; }
+        summary { cursor: pointer; color: #125e56; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #eff5f4; }
+        :focus-visible { outline: 3px solid #2b8a82; outline-offset: 3px; }
+    </style>
+    <script defer src="/static/app.js"></script>
+</head>
+<body>
+    <header><h1>CAD PDF OCR</h1><p>Extract parts lists and printed labels from engineering drawings.</p></header>
+    <main>
+        <section aria-labelledby="input-heading">
+            <h2 id="input-heading">Analyze a drawing</h2>
+            <form id="upload-form">
+                <input type="file" id="pdf" name="pdf" accept=".pdf,application/pdf" aria-label="PDF drawing" required>
+                <label><input type="checkbox" id="ocr" name="ocr" checked> Use OCR</label>
+                <button class="primary" type="submit">Analyze PDF</button>
+            </form>
+            <div class="examples" aria-label="Demo PDFs">
+                <div class="example"><button type="button" data-sample="cad">Try vector demo</button><a href="/samples/cad" target="_blank" rel="noopener" aria-label="Open vector demo PDF">Open PDF</a></div>
+                <div class="example"><button type="button" data-sample="scan">Try scanned demo</button><a href="/samples/scan" target="_blank" rel="noopener" aria-label="Open scanned demo PDF">Open PDF</a></div>
+            </div>
+            <p id="status" role="status" aria-live="polite">Choose a drawing or try one of the demos.</p>
+        </section>
+        <section id="results" aria-labelledby="results-heading" hidden>
+            <div class="results-heading">
+                <h2 id="results-heading">Results</h2>
+                <button id="download" type="button">Download JSON</button>
+            </div>
+            <div id="pages"></div>
+        </section>
+    </main>
+</body>
+</html>
